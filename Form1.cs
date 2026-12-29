@@ -18,9 +18,6 @@ namespace Assignment_3._3
     public partial class Form1 : Form
     {
         List<Coffee> Coffee =new List<Coffee>();   
-        DateTime currentDateTime = DateTime.Now;
-
-        
         public Form1()
         {
             InitializeComponent(); 
@@ -86,34 +83,53 @@ namespace Assignment_3._3
 
         private void btnDeleteRecord_Click(object sender, EventArgs e)
         {
+            var coffee = OrderGrid.CurrentRow?.DataBoundItem as Coffee;
+            if (coffee == null)
+            {
+                MessageBox.Show("Select an order to delete.");
+                return;
+            }
+
             var result = MessageBox.Show("Are you sure you want to delete?", "Warning", MessageBoxButtons.YesNo);
             if (result == DialogResult.Yes)
-                Coffee.RemoveAt(OrderGrid.CurrentRow.Index);
-             // Beverages.RemoveAt(OrderGrid.CurrentRow.Index);
-            Play();
-            RefreshData();                                   
+            {
+                Coffee.Remove(coffee);
+                RefreshData();
+            }
             
         }
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (txtName.Text != String.Empty)
+            if (string.IsNullOrWhiteSpace(txtName.Text))
             {
-                Coffee newcoffee= new Coffee();
-         
-                newcoffee.CustomerName = txtName.Text;
-                newcoffee.Roast=(Roast)(cmboRoast.SelectedIndex +1);
-                newcoffee.CupSize= (CupSize)(cmbCupSize.SelectedIndex +1);
-                newcoffee.Temperature= (Temperature)(cmbTemp.SelectedIndex +1);
-                newcoffee.Sugar=(Sugar)(cmboSugar.SelectedIndex +1);
-                newcoffee.Creamer=(Creamer)(CmboCreamer.SelectedIndex +1);
-                newcoffee.Time = txtTime.Text + currentDateTime;
-                Coffee.Add(newcoffee);
-                Play();
-                MessageBox.Show("Record added!");
-                RefreshData();
-
+                MessageBox.Show("Enter a customer name.");
+                txtName.Focus();
+                return;
             }
+
+            if (cmboRoast.SelectedItem == null || cmbCupSize.SelectedItem == null ||
+                cmbTemp.SelectedItem == null || cmboSugar.SelectedItem == null ||
+                CmboCreamer.SelectedItem == null)
+            {
+                MessageBox.Show("Select all coffee options.");
+                return;
+            }
+
+            Coffee newcoffee = new Coffee
+            {
+                CustomerName = txtName.Text.Trim(),
+                Roast = (Roast)cmboRoast.SelectedItem,
+                CupSize = (CupSize)cmbCupSize.SelectedItem,
+                Temperature = (Temperature)cmbTemp.SelectedItem,
+                Sugar = (Sugar)cmboSugar.SelectedItem,
+                Creamer = (Creamer)CmboCreamer.SelectedItem,
+                Time = DateTime.Now.ToString("g")
+            };
+            Coffee.Add(newcoffee);
+            Play();
+            MessageBox.Show("Record added!");
+            RefreshData();
         }
 
         private void lblStudentMgmtSys_Click(object sender, EventArgs e)

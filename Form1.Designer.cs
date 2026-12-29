@@ -134,6 +134,7 @@
             // 
             // cmboRoast
             // 
+            this.cmboRoast.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmboRoast.FormattingEnabled = true;
             this.cmboRoast.Location = new System.Drawing.Point(147, 64);
             this.cmboRoast.Name = "cmboRoast";
@@ -143,6 +144,7 @@
             // 
             // cmbCupSize
             // 
+            this.cmbCupSize.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCupSize.FormattingEnabled = true;
             this.cmbCupSize.Location = new System.Drawing.Point(147, 110);
             this.cmbCupSize.Name = "cmbCupSize";
@@ -151,6 +153,7 @@
             // 
             // cmbTemp
             // 
+            this.cmbTemp.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbTemp.FormattingEnabled = true;
             this.cmbTemp.Location = new System.Drawing.Point(147, 155);
             this.cmbTemp.Name = "cmbTemp";
@@ -172,6 +175,7 @@
             // 
             // CmboCreamer
             // 
+            this.CmboCreamer.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CmboCreamer.FormattingEnabled = true;
             this.CmboCreamer.Location = new System.Drawing.Point(147, 240);
             this.CmboCreamer.Name = "CmboCreamer";
@@ -180,6 +184,7 @@
             // 
             // cmboSugar
             // 
+            this.cmboSugar.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmboSugar.FormattingEnabled = true;
             this.cmboSugar.Location = new System.Drawing.Point(147, 198);
             this.cmboSugar.Name = "cmboSugar";
@@ -234,12 +239,15 @@
             // 
             // OrderGrid
             // 
+            this.OrderGrid.AllowUserToAddRows = false;
+            this.OrderGrid.AllowUserToDeleteRows = false;
             this.OrderGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.OrderGrid.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.DisplayedHeaders;
             this.OrderGrid.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.OrderGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.OrderGrid.Location = new System.Drawing.Point(5, 97);
             this.OrderGrid.Name = "OrderGrid";
+            this.OrderGrid.ReadOnly = true;
             this.OrderGrid.Size = new System.Drawing.Size(900, 154);
             this.OrderGrid.TabIndex = 10;
             this.OrderGrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.OrderGrid_CellContentClick);
